@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laurence Cruz – Customer Success, Business Operation &amp; Technical Support</title>
+<meta name="description" content="Portfolio of Laurence Cruz: customer success, Business Operation and technical support professional in Bulacan, Philippines. Open to remote, hybrid and onsite roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f2f4f7;
+    --ink: #141c2e;
+    --muted: #55607a;
+    --line: #cfd5e1;
+    --accent: #2447e0;
+    --accent-ink: #ffffff;
+    --font: "Bricolage Grotesque", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10141f;
+      --ink: #e8ecf5;
+      --muted: #98a3bd;
+      --line: #2a3350;
+      --accent: #7f9bff;
+      --accent-ink: #10141f;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 1.0625rem; line-height: 1.6; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 3rem 1.5rem 5rem; display: grid; grid-template-columns: 1fr; gap: 3rem; }
+  @media (min-width: 860px) {
+    .wrap { grid-template-columns: 300px 1fr; gap: 5rem; padding-top: 5rem; }
+    header { position: sticky; top: 5rem; align-self: start; }
+  }
+
+  .avatar { display: block; width: clamp(88px, 26vw, 160px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; background: var(--line); border: 2px solid var(--line); margin: 0 0 1.5rem; }
+  h1 { font-size: clamp(1.9rem, 6vw, 3.4rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 1rem; }
+  .role { font-size: 1.15rem; color: var(--muted); margin: 0 0 1.5rem; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+  nav a { color: var(--ink); text-decoration: none; font-weight: 600; }
+  nav a:hover { color: var(--accent); }
+
+  section { padding-bottom: 3.5rem; margin-bottom: 3.5rem; border-bottom: 1px solid var(--line); }
+  section:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+  h2 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 1.25rem; }
+  p { max-width: 62ch; margin: 0 0 1rem; }
+
+  .basics { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1.5rem; margin: 1.5rem 0 0; max-width: 62ch; }
+  .basics dt { color: var(--muted); }
+  .basics dd { margin: 0; font-weight: 600; }
+
+  .work { list-style: none; margin: 0; padding: 0; }
+  .work h3 { font-size: 1.2rem; font-weight: 600; margin: 0; }
+
+  .picture-controls { position: absolute; top: 0; left: 0; right: 0; aspect-ratio: var(--slide-ratio); pointer-events: none; z-index: 2; }
+  .picture-controls > * { pointer-events: auto; }
+  .picture-controls button {
+    position: absolute;
+    width: 2.75rem; height: 2.75rem;
+    border: 0; border-radius: 6px;
+    background: rgba(16, 20, 31, .55); color: #fff;
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    font: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer;
+    transition: background .2s ease;
+  }
+  .picture-controls button:hover { background: rgba(16, 20, 31, .85); }
+  .picture-controls button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  #slide-prev { left: .75rem; top: 50%; transform: translateY(-50%); }
+  #slide-next { right: .75rem; top: 50%; transform: translateY(-50%); }
+  #slide-toggle { left: .75rem; top: .75rem; width: 2.25rem; height: 2.25rem; font-size: 1rem; }
+  .slide-count {
+    position: absolute; top: .75rem; right: .75rem;
+    padding: .2rem .7rem; border-radius: 999px;
+    background: rgba(16, 20, 31, .55); color: #fff;
+    font-size: .9rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255, 255, 255, .35); }
+  .progress-bar { height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+  .progress-bar.run { animation: fill 3.5s linear forwards; }
+  @keyframes fill { to { transform: scaleX(1); } }
+
+  .viewport { --slide-ratio: 2 / 1; touch-action: pan-y pinch-zoom; position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; }
+  .track { display: flex; transition: transform .4s ease; }
+  .slide { flex: 0 0 100%; min-width: 0; }
+  .slide-image img { display: block; width: 100%; aspect-ratio: var(--slide-ratio); object-fit: cover; background: var(--line); }
+  .slide-desc { padding: 1.5rem 1.75rem 1.75rem; }
+  @media (prefers-reduced-motion: reduce) { .track { transition: none; } }
+  .meta { color: var(--muted); font-size: .95rem; margin: 0 0 .5rem; }
+  .points { margin: 0; padding-left: 1.1rem; max-width: 62ch; }
+  .points li { margin-bottom: .4rem; }
+  .points li::marker { color: var(--accent); }
+
+  .status { display: inline-block; font-size: .85rem; font-weight: 600; padding: .1rem .65rem; border-radius: 999px; background: var(--accent); color: var(--accent-ink); margin-left: .5rem; vertical-align: middle; }
+
+  .contact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem; }
+  .contact a { display: inline-block; padding: .65rem 1.2rem; border: 2px solid var(--ink); border-radius: 6px; color: var(--ink); font-weight: 600; text-decoration: none; }
+  .contact a:hover, .contact a:focus-visible { background: var(--ink); color: var(--bg); }
+  .contact a.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .contact a.primary:hover { filter: brightness(1.1); }
+
+  /* Phones and small tablets: avatar sits beside the name, links in a row */
+  @media (max-width: 859px) {
+    header { display: grid; grid-template-columns: auto 1fr; column-gap: 1.25rem; align-items: center; }
+    .avatar { grid-row: 1 / span 2; margin: 0; }
+    h1 { margin: 0 0 .25rem; align-self: end; }
+    .role { margin: 0; align-self: start; font-size: 1rem; }
+    nav { grid-column: 1 / -1; margin-top: 1.5rem; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+  }
+  /* Small screens: taller photo, smaller controls, tighter text padding */
+  @media (max-width: 600px) {
+    .viewport { --slide-ratio: 4 / 3; }
+    .picture-controls button { width: 2.5rem; height: 2.5rem; font-size: 1.25rem; }
+    #slide-prev { left: .5rem; }
+    #slide-next { right: .5rem; }
+    #slide-toggle { left: .5rem; top: .5rem; width: 2.25rem; height: 2.25rem; font-size: .9rem; }
+    .slide-count { top: .5rem; right: .5rem; font-size: .8rem; }
+    .slide-desc { padding: 1.1rem 1.1rem 1.25rem; }
+    .slide-desc h3 { font-size: 1.05rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="avatar" src="1796533288172.jpg" alt="Photo of Laurence Cruz" width="160" height="160">
+    <h1>Laurence Cruz</h1>
+    <p class="role">Customer Success, Business Operation and Technical Support</p>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#about">About me</a></li>
+        <li><a href="#past-work">Past work</a></li>
+        <li><a href="#current-work">Current work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>About me</h2>
+      <p>I help people adopt the tools they work in and keep their accounts healthy. I have 4+ years of remote and on-site experience across Microsoft 365, Google Workspace and client operations.</p>
+      <p>I explain technical problems in plain language, catch service risks early, and document root causes so issues stay fixed. I also use AI tools and workflow automation to speed up responses.</p>
+      <dl class="basics">
+        <dt>Location</dt><dd>Santa Maria, Bulacan, Philippines</dd>
+        <dt>Focus</dt><dd>User onboarding, Tier 1–2 support, account health, escalations</dd>
+        <dt>Work setup</dt><dd>Remote, hybrid or onsite; willing to relocate</dd>
+        <dt>Education</dt><dd>BS Information Technology, Polytechnic University of the Philippines (2025)</dd>
+        <dt>Tools</dt><dd>Microsoft 365 Admin, Google Workspace Admin, Exchange Admin, Quick Assist, Google Sheets, Excel, Google Apps Script, AI tools, Squarespace, WordPress, cPanel</dd>
+      </dl>
+    </section>
+
+    <section id="past-work">
+      <h2>Past work</h2>
+      <div class="viewport">
+        <div class="picture-controls">
+          <button type="button" id="slide-toggle" aria-label="Pause slideshow">&#10074;&#10074;</button>
+          <span class="slide-count" id="slide-count" aria-live="off">1 / 4</span>
+          <button type="button" id="slide-prev" aria-label="Previous project">&#8249;</button>
+          <button type="button" id="slide-next" aria-label="Next project">&#8250;</button>
+          <div class="progress" aria-hidden="true"><div class="progress-bar" id="slide-progress"></div></div>
+        </div>
+        <ul class="work track" id="slide-track">
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+          <div class="slide-image"><img src="premier%20six%20workspace.jpeg" alt="Premier Six customer support and workspace operations"></div>
+          <div class="slide-desc">
+            <h3>Customer Support and Workspace Operations, Premier Six Pte Ltd</h3>
+            <p class="meta">Remote, Feb 2026 – Sep 2026</p>
+            <ul class="points">
+              <li>Guided 10+ team members through Microsoft 365 and Google Workspace onboarding, access setup and daily adoption.</li>
+              <li>Gave Tier 1–2 remote support through Quick Assist for Outlook, Microsoft 365 and email disruptions, and documented each fix.</li>
+              <li>Monitored domain, hosting and DNS health, and raised website SEO scores from below 60 to above 80.</li>
+              <li>Archived 40+ GB of Google Workspace data to OneDrive with Google Takeout, with file integrity verified.</li>
+              <li>Built automated reports in Google Apps Script and used AI tools for user guides and tracking.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+          <div class="slide-image"><img src="premier%20six%20email.jpeg" alt="Premier Six email systems and deliverability"></div>
+          <div class="slide-desc">
+            <h3>Email Systems Support and Deliverability Analyst, Premier Six Pte Ltd</h3>
+            <p class="meta">Remote, Jan 2025 – Jan 2026</p>
+            <ul class="points">
+              <li>Planned and ran a full Google Workspace to Microsoft 365 IMAP email migration with zero data loss.</li>
+              <li>Tracked deliverability, bounce and reply metrics for up to 90 emails per user per day to protect sender reputation.</li>
+              <li>Fixed SPF, DKIM and DMARC problems ahead of campaign launches and confirmed fixes with stakeholders.</li>
+              <li>Built and verified B2B contact datasets with Apollo.io and ZeroBounce to keep bounce rates low.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+          <div class="slide-image"><img src="jaime%20ref.jpeg" alt="Jaime Refrigeration and Airconditioning project operations"></div>
+          <div class="slide-desc">
+            <h3>Client Support and Project Operations, Jaime Refrigeration and Airconditioning</h3>
+            <p class="meta">On-site, Bulacan, Jun 2021 – Dec 2025</p>
+            <ul class="points">
+              <li>Coordinated client schedules, documents and progress updates so field work matched client timelines.</li>
+              <li>Led a 5-member team through equipment audits, from planning to client sign-off.</li>
+              <li>Kept service logs, turnover checklists and executive correspondence for smooth handoffs.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+          <div class="slide-image"><img src="package%20hub.jpeg" alt="Package Hub PH fulfillment"></div>
+          <div class="slide-desc">
+            <h3>Customer Service and Fulfillment Coordinator, Package Hub PH</h3>
+            <p class="meta">On-site, Bulacan, Jun 2020 – May 2022</p>
+            <ul class="points">
+              <li>Resolved order questions, delays and escalations to protect customer trust and on-time dispatch.</li>
+              <li>Wrote daily, weekly and monthly logistics reports to find bottlenecks and improve turnaround.</li>
+            </ul>
+          </div>
+        </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="current-work">
+      <h2>Current work</h2>
+      <h3 style="margin:0 0 .5rem;font-size:1.2rem;font-weight:600;">Looking for my next role<span class="status">Open to work</span></h3>
+      <p>I'm looking for customer success or technical support roles where I can help users onboard, keep accounts healthy and resolve issues. I'm open to remote, hybrid and onsite work, and willing to relocate.</p>
+      <p>The quickest way to reach me is by email or LinkedIn below.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <ul class="contact">
+        <li><a class="primary" href="mailto:cruzlaurencechristopherm@gmail.com">Email me</a></li>
+        <li><a href="https://www.linkedin.com/in/laurence-cruz/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="tel:+639913916121">Call or text</a></li>
+        <li><a href="resume.pdf" download>Download resume</a></li>
+      </ul>
+    </section>
+  </main>
+
+</div>
+<script>
+  (function () {
+    var DELAY = 3500; // keep in sync with the 3.5s animation on .progress-bar
+    var viewport = document.querySelector('.viewport');
+    var track = document.getElementById('slide-track');
+    var slides = track.querySelectorAll('.slide');
+    var prev = document.getElementById('slide-prev');
+    var next = document.getElementById('slide-next');
+    var toggle = document.getElementById('slide-toggle');
+    var counter = document.getElementById('slide-count');
+    var bar = document.getElementById('slide-progress');
+    var index = 0;
+    var userPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hoverPaused = false;
+
+    function show() {
+      track.style.transform = 'translateX(' + (index * -100) + '%)';
+      counter.textContent = (index + 1) + ' / ' + slides.length;
+      slides.forEach(function (slide, i) {
+        slide.setAttribute('aria-hidden', i === index ? 'false' : 'true');
+      });
+    }
+    function applyPlayState() {
+      var paused = userPaused || hoverPaused || document.hidden;
+      bar.style.animationPlayState = paused ? 'paused' : 'running';
+    }
+    // Restart the 3.5s countdown from zero
+    function restart() {
+      bar.style.animationDuration = DELAY + 'ms';
+      bar.classList.remove('run');
+      void bar.offsetWidth;
+      bar.classList.add('run');
+      applyPlayState();
+    }
+    function go(step) {
+      index = (index + step + slides.length) % slides.length;
+      show();
+      restart();
+    }
+    function renderToggle() {
+      toggle.innerHTML = userPaused ? '&#9654;' : '&#10074;&#10074;';
+      toggle.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
+    }
+
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    toggle.addEventListener('click', function () {
+      userPaused = !userPaused;
+      renderToggle();
+      applyPlayState();
+    });
+    // Countdown finished: advance to the next slide, wrapping to the first after the last
+    bar.addEventListener('animationend', function () { go(1); });
+
+    // Pause while a mouse hovers over the carousel (ignores touch, which has no real hover)
+    viewport.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'mouse') { hoverPaused = true; applyPlayState(); }
+    });
+    viewport.addEventListener('pointerleave', function (e) {
+      if (e.pointerType === 'mouse') { hoverPaused = false; applyPlayState(); }
+    });
+    // Pause while the tab is hidden
+    document.addEventListener('visibilitychange', applyPlayState);
+
+    // Swipe left or right on touch screens
+    var startX = null;
+    viewport.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    viewport.addEventListener('touchend', function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    show();
+    renderToggle();
+    restart();
+  })();
+</script>
+</body>
+</html>
