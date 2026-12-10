@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name – Portfolio</title>
+<meta name="description" content="Portfolio of Your Name: about, past work, current work, and contact links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f2f4f7;
+    --ink: #141c2e;
+    --muted: #55607a;
+    --line: #cfd5e1;
+    --accent: #2447e0;
+    --accent-ink: #ffffff;
+    --font: "Bricolage Grotesque", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10141f;
+      --ink: #e8ecf5;
+      --muted: #98a3bd;
+      --line: #2a3350;
+      --accent: #7f9bff;
+      --accent-ink: #10141f;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  @media (min-width: 860px) {
+    .wrap { grid-template-columns: 300px 1fr; gap: 5rem; padding-top: 5rem; }
+    header { position: sticky; top: 5rem; align-self: start; }
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 7vw, 4rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin: 0 0 1rem;
+  }
+  .role { font-size: 1.15rem; color: var(--muted); margin: 0 0 1.5rem; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+  nav a { color: var(--ink); text-decoration: none; font-weight: 600; }
+  nav a:hover { color: var(--accent); }
+
+  section { padding-bottom: 3.5rem; margin-bottom: 3.5rem; border-bottom: 1px solid var(--line); }
+  section:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+  h2 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 1.25rem; }
+  p { max-width: 62ch; margin: 0 0 1rem; }
+
+  .basics { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.5rem; margin: 1.5rem 0 0; max-width: 62ch; }
+  .basics dt { color: var(--muted); }
+  .basics dd { margin: 0; font-weight: 600; }
+
+  .work { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; }
+  .work li { display: grid; gap: .15rem; }
+  .work h3 { font-size: 1.2rem; font-weight: 600; margin: 0; }
+  .work h3 a { color: var(--ink); }
+  .work h3 a:hover { color: var(--accent); }
+  .meta { color: var(--muted); font-size: .95rem; margin: 0; }
+  .work p { margin: .35rem 0 0; }
+
+  .status {
+    display: inline-block;
+    font-size: .85rem;
+    font-weight: 600;
+    padding: .1rem .65rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    margin-left: .5rem;
+    vertical-align: middle;
+  }
+
+  .contact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem; }
+  .contact a {
+    display: inline-block;
+    padding: .65rem 1.2rem;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .contact a:hover, .contact a:focus-visible { background: var(--ink); color: var(--bg); }
+  .contact a.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .contact a.primary:hover { filter: brightness(1.1); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Your Name</h1>
+    <p class="role">Your role, for example web developer or designer</p>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#about">About me</a></li>
+        <li><a href="#past-work">Past work</a></li>
+        <li><a href="#current-work">Current work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>About me</h2>
+      <p>Write two or three sentences here: who you are, what you do, and what kind of work you want to do next.</p>
+      <dl class="basics">
+        <dt>Location</dt><dd>Angat, Bulacan, Philippines</dd>
+        <dt>Focus</dt><dd>Your main skills or specialty</dd>
+        <dt>Availability</dt><dd>Open to freelance and full-time work</dd>
+      </dl>
+    </section>
+
+    <section id="past-work">
+      <h2>Past work</h2>
+      <ul class="work">
+        <li>
+          <h3><a href="https://example.com/project-one">Project or job title one</a></h3>
+          <p class="meta">Company or client, 2023 to 2024</p>
+          <p>One or two sentences on what you built or did, and the result.</p>
+        </li>
+        <li>
+          <h3><a href="https://example.com/project-two">Project or job title two</a></h3>
+          <p class="meta">Company or client, 2022</p>
+          <p>One or two sentences on what you built or did, and the result.</p>
+        </li>
+        <li>
+          <h3><a href="https://example.com/project-three">Project or job title three</a></h3>
+          <p class="meta">Company or client, 2021</p>
+          <p>One or two sentences on what you built or did, and the result.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="current-work">
+      <h2>Current work</h2>
+      <ul class="work">
+        <li>
+          <h3><a href="https://example.com/current-project">What you are working on now</a><span class="status">In progress</span></h3>
+          <p class="meta">Role or company, started 2026</p>
+          <p>Describe what it is and what you are focused on this month.</p>
+        </li>
+        <li>
+          <h3>A side project or course<span class="status">Learning</span></h3>
+          <p class="meta">Personal, started 2026</p>
+          <p>Describe what you are exploring and why.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>The fastest way to reach me is email.</p>
+      <ul class="contact">
+        <li><a class="primary" href="mailto:you@example.com">Email me</a></li>
+        <li><a href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="tel:+639000000000">Call or text</a></li>
+      </ul>
+    </section>
+  </main>
+
+</div>
+</body>
+</html>
